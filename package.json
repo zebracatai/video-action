@@ -1,0 +1,21 @@
+{
+  "name": "zebracat-video-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action: turn release notes or any text into a short AI video with the Zebracat API",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "esbuild src/index.mjs --bundle --platform=node --target=node24 --format=esm --legal-comments=none --outfile=dist/index.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@zebracat/sdk": "0.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

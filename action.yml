@@ -1,0 +1,71 @@
+name: Zebracat AI Video Generator
+description: Turn release notes, a changelog or any text into a short AI video with the Zebracat API. Shows the price first.
+author: Zebracat
+
+branding:
+  icon: video
+  color: purple
+
+inputs:
+  api-key:
+    description: Your Zebracat API key. Store it as a repository secret, e.g. secrets.ZEBRACAT_API_KEY.
+    required: true
+  text:
+    description: What the video is about, e.g. the release notes. Up to 20,000 characters; longer text is cut with a warning.
+    required: true
+  input-kind:
+    description: "How to read the text: idea (Zebracat writes the script from it), script (spoken word for word) or url (a link to make the video from)."
+    required: false
+    default: idea
+  max-usd:
+    description: "Spending limit in US dollars. 0 (the default) plans the video and reports its price without spending anything."
+    required: false
+    default: "0"
+  seconds:
+    description: Target length in seconds (1 to 600).
+    required: false
+    default: "30"
+  aspect:
+    description: "vertical (9:16), horizontal (16:9) or square (1:1)."
+    required: false
+    default: vertical
+  language:
+    description: "Spoken language by name, e.g. english or spanish. Empty: the language of the text."
+    required: false
+    default: ""
+  media-type:
+    description: "Kind of footage, e.g. ai_video, ai_image_video, stock or motion_graphics. Empty: Zebracat picks one."
+    required: false
+    default: ""
+  wait:
+    description: "true: wait for the finished video and output its URL. false: start the render and finish the step."
+    required: false
+    default: "true"
+  timeout-minutes:
+    description: How long to wait for the plan and then for the finished video.
+    required: false
+    default: "30"
+  base-url:
+    description: API address. Leave it as it is unless you test against a local stand-in.
+    required: false
+    default: https://api.zebracat.ai
+
+outputs:
+  status:
+    description: "quoted (planned and priced, nothing spent), generating, generated, not-generated (price unknown, over max-usd or balance too low) or needs-input (the plan asks a question)."
+  task-id:
+    description: The Zebracat video id.
+  price-usd:
+    description: The exact price of the planned video in US dollars.
+  credits:
+    description: The credits the planned video uses.
+  editor-url:
+    description: Link to read or change the plan in the Zebracat editor.
+  video-url:
+    description: Link to the finished MP4 (status generated).
+  error-type:
+    description: "Set when the step fails: missing_key, invalid_input, authentication, insufficient_funds, timeout, video_failed or the API's error type."
+
+runs:
+  using: node24
+  main: dist/index.mjs

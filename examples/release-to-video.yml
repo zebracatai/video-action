@@ -1,0 +1,43 @@
+# Turn each GitHub release into a short video and attach it to the release.
+#
+# Setup:
+#   1. Create an API key at https://studio.zebracat.ai/developers and save it as the repository secret
+#      ZEBRACAT_API_KEY (Settings > Secrets and variables > Actions).
+#   2. Optional: set the repository variable ZEBRACAT_MAX_USD (for example 3). Without it the workflow only plans
+#      the video and shows its price in the run summary; nothing is spent.
+#   3. Copy this file to .github/workflows/release-video.yml.
+
+name: Release video
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write # to upload the MP4 to the release
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    steps:
+      - id: video
+        uses: zebracatai/video-action@v1
+        with:
+          api-key: ${{ secrets.ZEBRACAT_API_KEY }}
+          text: |
+            A 30 second video announcing ${{ github.event.repository.name }} ${{ github.event.release.tag_name }}
+            for the people who use it. Keep it friendly and concrete. The release notes:
+
+            ${{ github.event.release.body }}
+          max-usd: ${{ vars.ZEBRACAT_MAX_USD || '0' }}
+          aspect: horizontal
+
+      - name: Attach the video to the release
+        if: steps.video.outputs.status == 'generated'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VIDEO_URL: ${{ steps.video.outputs.video-url }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          curl -sSfL -o "release-video-$TAG.mp4" "$VIDEO_URL"
+          gh release upload "$TAG" "release-video-$TAG.mp4" --repo "$GITHUB_REPOSITORY" --clobber
