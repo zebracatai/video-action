@@ -73,7 +73,7 @@ jobs:
 | `seconds` | `30` | Target length, 1 to 600. |
 | `aspect` | `vertical` | `vertical` (9:16), `horizontal` (16:9) or `square` (1:1). |
 | `language` | empty | Spoken language by name, such as `english` or `german`. Empty: the language of the text. |
-| `media-type` | empty | Kind of footage, such as `ai_video`, `ai_image_video`, `stock` or `motion_graphics`. Empty: Zebracat picks one. |
+| `media-type` | empty | Kind of footage, such as `ai_video`, `stock` or `motion_graphics`. Empty: Zebracat picks one. |
 | `wait` | `true` | `true`: wait for the MP4 and output its link. `false`: start the render and end the step. |
 | `timeout-minutes` | `30` | How long to wait for the plan, and then for the video. |
 

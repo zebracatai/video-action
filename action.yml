@@ -34,7 +34,7 @@ inputs:
     required: false
     default: ""
   media-type:
-    description: "Kind of footage, e.g. ai_video, ai_image_video, stock or motion_graphics. Empty: Zebracat picks one."
+    description: "Kind of footage, e.g. ai_video, stock or motion_graphics. Empty: Zebracat picks one."
     required: false
     default: ""
   wait:
