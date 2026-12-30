@@ -1,6 +1,6 @@
 {
   "name": "zebracat-video-action",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "private": true,
   "description": "GitHub Action: turn release notes or any text into a short AI video with the Zebracat API",
   "license": "MIT",
