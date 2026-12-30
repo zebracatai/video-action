@@ -26,6 +26,10 @@ API reference: [docs.zebracat.ai](https://docs.zebracat.ai)
 
 The run summary shows the price and a link to the plan in the Zebracat editor, where you can read and change it. When the price looks right, set `max-usd` to that amount or more.
 
+## Sign in
+
+The action signs in with an API key only, the `api-key` input: a workflow run has nobody there to sign in in a browser. The key spends your API dollar balance, not your plan's credits. Keep it in a repository secret, never in the workflow file.
+
 ## Example: a video for every release
 
 [`examples/release-to-video.yml`](examples/release-to-video.yml) runs when you publish a release, makes a 30 second video from the release notes and attaches the MP4 to the release. Copy it to `.github/workflows/release-video.yml`, add the `ZEBRACAT_API_KEY` secret, and set the repository variable `ZEBRACAT_MAX_USD` when you want it to spend.
